@@ -1,0 +1,108 @@
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f8f8f8;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+background:#111;
+color:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+color:skyblue;
+text-decoration:none;
+}
+
+.hero{
+height:90vh;
+background:url('1f70e680-04b5-49bf-8fb9-a48b7c990f22.png');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:rgb(255, 255, 255);
+}
+
+.hero-content h1{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.hero-content p{
+font-size:20px;
+margin-bottom:20px;
+}
+
+.btn{
+background:orange;
+padding:12px 25px;
+text-decoration:none;
+color:white;
+border-radius:5px;
+}
+
+.about{
+padding:70px 10%;
+text-align:center;
+}
+
+.about h2{
+margin-bottom:20px;
+}
+
+.services{
+padding:70px 10%;
+background:white;
+}
+
+.cards{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.card{
+background:#f2f2f2;
+padding:20px;
+width:300px;
+border-radius:10px;
+text-align:center;
+}
+
+.contact{
+padding:70px 10%;
+text-align:center;
+}
+
+footer{
+background:#111;
+color:white;
+padding:20px;
+text-align:center;
+}
+</style>

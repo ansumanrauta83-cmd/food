@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Air Quality Prediction System</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#1e3c72,#2a5298);
+            color:white;
+            text-align:center;
+            padding:50px;
+        }
+
+        .container{
+            background:white;
+            color:black;
+            width:400px;
+            margin:auto;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0 0 15px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            color:#2a5298;
+        }
+
+        input{
+            width:90%;
+            padding:10px;
+            margin:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            background:#2a5298;
+            color:white;
+            padding:10px 20px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#1e3c72;
+        }
+
+        #result{
+            margin-top:20px;
+            font-size:20px;
+            font-weight:bold;
+        }
+
+        .footer{
+            margin-top:20px;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Air Quality Prediction System</h1>
+
+    <h3>Ansuman Rauta</h3>
+    <p>CSE 2nd Year | GIET Gangapatana</p>
+
+    <input type="number" id="temp" placeholder="Temperature (°C)">
+    <input type="number" id="humidity" placeholder="Humidity (%)">
+    <input type="number" id="pm" placeholder="PM2.5 Value">
+
+    <button onclick="predictAQI()">Predict AQI</button>
+
+    <div id="result"></div>
+</div>
+
+<div class="footer">
+    © 2026 Air Quality Prediction Project
+</div>
+
+<script>
+function predictAQI(){
+
+    let temp = parseFloat(document.getElementById("temp").value);
+    let humidity = parseFloat(document.getElementById("humidity").value);
+    let pm = parseFloat(document.getElementById("pm").value);
+
+    if(isNaN(temp) || isNaN(humidity) || isNaN(pm)){
+        document.getElementById("result").innerHTML =
+        "Please enter all values!";
+        return;
+    }
+
+    let aqi = Math.round((pm * 2) + (humidity * 0.5) + (temp * 0.3));
+
+    let status = "";
+
+    if(aqi <= 50){
+        status = "Good 🟢";
+    }
+    else if(aqi <= 100){
+        status = "Moderate 🟡";
+    }
+    else if(aqi <= 150){
+        status = "Unhealthy for Sensitive Groups 🟠";
+    }
+    else if(aqi <= 200){
+        status = "Unhealthy 🔴";
+    }
+    else{
+        status = "Very Unhealthy ⚫";
+    }
+
+    document.getElementById("result").innerHTML =
+    "Predicted AQI: " + aqi + "<br>Status: " + status;
+}
+</script>
+
+</body>
+</html>
